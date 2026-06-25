@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Fábio Pereira</title>
+  <script src="https://cdn.jsdelivr.net/npm/react@18.0.0/umd/react.development.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/react-dom@18.0.0/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.25.6/babel.min.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet" />
+  <style>
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      font-family: 'Space Mono', monospace;
+      background: #fafafa;
+      color: #242424;
+      overflow-x: hidden;
+      transition: background 0.3s, color 0.3s
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1)
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0)
+    }
+
+    body.dark {
+      background: #1a1a1a;
+      color: #f0f0f0
+    }
+
+    body.dark .pill {
+      background: #333;
+      color: #eee
+    }
+
+    body.dark .cvbox {
+      border-color: #444
+    }
+
+    body.dark .footerTag {
+      background: #1a1a1a;
+      border-color: #444
+    }
+
+    body.dark .menu {
+      background: #1a1a1a
+    }
+
+    body.dark .border-neutral-300 {
+      border-color: #444
+    }
+
+    body.dark .border-neutral-700 {
+      border-color: #444
+    }
+
+    body.dark .bg-zinc-50 {
+      background: #222
+    }
+
+    .orange {
+      color: #4169E1
+    }
+
+    .stroke {
+      border-color: #222
+    }
+
+    .marquee {
+      width: 120vw;
+      margin-left: -10vw;
+      border-top: 1px solid #222;
+      border-bottom: 1px solid #222;
+      white-space: nowrap;
+      overflow: hidden
+    }
+
+    .marquee span {
+      display: inline-block;
+      color: #4169E1;
+      font-size: 64px;
+      line-height: 1.15;
+      letter-spacing: .02em;
+      animation: scroll 24s linear infinite
+    }
+
+    .tilt1 {
+      transform: rotate(-5deg)
+    }
+
+    .tilt2 {
+      transform: rotate(5deg)
+    }
+
+    .tilt3 {
+      transform: rotate(4deg)
+    }
+
+    @keyframes scroll {
+      from {
+        transform: translateX(0)
+      }
+
+      to {
+        transform: translateX(-50%)
+      }
+    }
+
+    .squiggle {
+      text-decoration: underline wavy #4169E1;
+      text-underline-offset: 5px;
+      text-decoration-thickness: 1px
+    }
+
+    .thin {
+      font-weight: 400
+    }
+
+    .gallery .h-\[400px\] {
+      height: 250px;
+      width: 350px
+    }
+
+    .gallery .w-\[600px\] {
+      width: 350px
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center
+    }
+
+    @media(max-width:700px) {
+      .gallery .h-\[250px\] {
+        height: 200px;
+        width: 300px
+      }
+
+      .gallery .w-\[350px\] {
+        width: 300px
+      }
+    }
+
+    .cvbox {
+      border: 1px solid #222;
+      border-radius: 7px;
+      padding: 16px;
+      margin-bottom: 42px
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 170px 1fr;
+      gap: 16px;
+      margin: 12px 0
+    }
+
+    .pill {
+      background: #e8e8e8;
+      border-radius: 8px;
+      padding: 14px 18px
+    }
+
+    .date {
+      text-align: center;
+      line-height: 1.05
+    }
+
+    .footerTag {
+      border: 1px solid #222;
+      border-radius: 4px;
+      background: #fafafa;
+      padding: 22px 34px;
+      display: inline-block;
+      transform: rotate(2deg)
+    }
+
+    .blackpill {
+      background: #222;
+      color: #fff;
+      border-radius: 36px;
+      padding: 8px 18px;
+      display: inline-block;
+      font-size: 44px;
+      line-height: 1;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, transform 0.15s
+    }
+
+    .blackpill:hover {
+      background: #4169E1;
+      color: #fff;
+      transform: scale(1.04)
+    }
+
+    .side {
+      position: fixed;
+      left: 0;
+      top: 310px;
+      background: #111;
+      color: #fff;
+      width: 52px;
+      height: 170px;
+      z-index: 4
+    }
+
+    .side b {
+      font-size: 22px;
+      position: absolute;
+      left: 12px;
+      top: 8px
+    }
+
+    .side em {
+      font-style: normal;
+      font-weight: 700;
+      font-size: 11px;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      position: absolute;
+      bottom: 20px;
+      left: 20px
+    }
+
+    .menu {
+      position: fixed;
+      right: 30px;
+      top: 32px;
+      border: 1px solid #4169E1;
+      border-radius: 16px;
+      padding: 4px 12px;
+      background: #fafafa;
+      z-index: 5;
+      font-size: 14px
+    }
+
+    .scroll {
+      position: absolute;
+      right: 36px;
+      top: 680px;
+      color: #4169E1;
+      font-size: 10px;
+      text-align: center
+    }
+
+    .bolt {
+      font-size: 34px;
+      line-height: 1
+    }
+
+    @media(max-width:700px) {
+
+      .hero h1,
+      .hero h2 {
+        font-size: 54px
+      }
+
+      .hero p {
+        font-size: 14px;
+        padding: 0 20px
+      }
+
+      .marquee span {
+        font-size: 32px
+      }
+
+      .row {
+        grid-template-columns: 1fr
+      }
+
+      .gallery img {
+        height: 200px
+      }
+
+      .gallery .animate-\[scroll_40s_linear_infinite\] {
+        animation-duration: 20s;
+      }
+
+      .blackpill {
+        font-size: 18px
+      }
+
+      .footerTag {
+        padding: 12px 20px
+      }
+
+      .side {
+        display: none
+      }
+
+      .scroll {
+        right: 20px;
+        top: 550px
+      }
+
+      .hero img {
+        width: 220px;
+        height: 250px
+      }
+
+      .max-w-\[1215px] div.py-20 {
+        font-size: 24px;
+        padding: 40px 0
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="text/babel">const portrait = 'assets/image-1.jpg'; const collage = 'assets/image-2.png'; function FallingBricks() {
+      const skills = [
+        'React', 'Tailwind', 'JavaScript', 'Node.js', 'Figma', 'UI Design',
+        'TypeScript', 'Next.js', 'PostgreSQL', 'Three.js', 'Python', 'Git',
+        'Webflow', 'DevOps', 'AWS', 'Claude Code', 'Codex', 'Systems Design',
+        'Storybook', 'NPM', 'YAML', 'Terraform', 'Strategic Thinking', 'Adaptability'
+      ];
+
+      return (
+        <div className="border border-blue-500 rounded-[20px] p-8 md:p-12 bg-zinc-50 relative overflow-hidden group">
+          <div className="flex flex-wrap gap-4 justify-center items-center">
+            {skills.map((skill, index) => {
+              const rotation = (index % 3 - 1) * 2; // Subtle varied rotation
+              return (
+                <div
+                  key={skill}
+                  className="bg-white border border-black px-6 py-3 text-sm md:text-base font-bold shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] whitespace-nowrap hover:-translate-y-1 hover:shadow-[6px_6px_0px_0px_rgba(65,105,225,1)] transition-all duration-200 cursor-default"
+                  style={{ transform: `rotate(${rotation}deg)` }}
+                >
+                  {skill}
+                </div>
+              );
+            })}
+          </div>
+          <div className="mt-8 md:mt-12 text-center opacity-10 select-none px-4">
+            <span className="text-4xl sm:text-6xl md:text-8xl font-bold uppercase tracking-tighter block truncate">Expertise</span>
+          </div>
+        </div>
+      );
+    }
+
+
+    function Gallery() {
+      const hits = [
+        {
+          title: 'Pessoal - Community App',
+          img: 'assets/image-3.png',
+          link: 'https://pessoal-v1.vercel.app/'
+        },
+        {
+          title: 'Schdula',
+          img: 'assets/image-4.png',
+          link: '#'
+        },
+        {
+          title: 'Desejos Studio Landing page',
+          img: 'assets/image-5.png',
+          link: 'https://www.desejos-studio.xyz/'
+        }
+      ];
+
+      const scrollRef = React.useRef(null);
+      const [isDragging, setIsDragging] = React.useState(false);
+      const [startX, setStartX] = React.useState(0);
+      const [scrollLeft, setScrollLeft] = React.useState(0);
+
+      // Triple for infinite logic
+      const displayHits = [...hits, ...hits, ...hits];
+
+      React.useEffect(() => {
+        if (scrollRef.current) {
+          const singleSetWidth = scrollRef.current.scrollWidth / 3;
+          // Centering logic: Scroll to middle set + half width of a card (assuming cards are roughly 600px+gap)
+          // For simplicity, just scrolling to the start of the middle set as before
+          scrollRef.current.scrollLeft = singleSetWidth;
+        }
+      }, []);
+
+      const handleInfiniteScroll = () => {
+        if (!scrollRef.current || hits.length <= 1) return;
+        const { scrollLeft, scrollWidth } = scrollRef.current;
+        const singleSetWidth = scrollWidth / 3;
+
+        if (scrollLeft <= 0) {
+          scrollRef.current.scrollLeft = singleSetWidth;
+        } else if (scrollLeft >= singleSetWidth * 2) {
+          scrollRef.current.scrollLeft = singleSetWidth;
+        }
+      };
+
+      const onMouseDown = (e) => {
+        setIsDragging(true);
+        setStartX(e.pageX - scrollRef.current.offsetLeft);
+        setScrollLeft(scrollRef.current.scrollLeft);
+      };
+
+      const onMouseMove = (e) => {
+        if (!isDragging) return;
+        e.preventDefault();
+        const x = e.pageX - scrollRef.current.offsetLeft;
+        const walk = (x - startX) * 2;
+        scrollRef.current.scrollLeft = scrollLeft - walk;
+        handleInfiniteScroll();
+      };
+
+      return (
+        <div
+          className="w-full overflow-x-auto py-10 cursor-grab active:cursor-grabbing hide-scrollbar select-none"
+          ref={scrollRef}
+          onMouseDown={onMouseDown}
+          onMouseLeave={() => setIsDragging(false)}
+          onMouseUp={() => setIsDragging(false)}
+          onMouseMove={onMouseMove}
+          onScroll={handleInfiniteScroll}
+          style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+        >
+          <div className="flex gap-4 md:gap-8 px-4 md:px-10 w-max">
+            {displayHits.map((hit, i) => (
+              <div key={i} className="shrink-0 group relative">
+                <div className="absolute inset-0 bg-[#4169E1] translate-x-2 translate-y-2 rounded-2xl -z-10 group-hover:translate-x-3 group-hover:translate-y-3 transition-transform"></div>
+                <a href={hit.link} target="_blank" rel="noopener noreferrer" className="block h-[250px] md:h-[400px] w-[350px] md:w-[600px] bg-white rounded-2xl border-2 border-black overflow-hidden relative">
+                  <img
+                    src={hit.img}
+                    draggable="false"
+                    className="w-full h-full object-cover object-center pointer-events-none"
+                  />
+                  <div className="absolute bottom-4 left-4 bg-black text-white px-3 py-1 md:px-4 md:py-2 font-bold text-sm md:text-xl rounded-lg border border-[#4169E1]">
+                    {hit.title}
+                  </div>
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+    } function Marquee({ text, cls = '', id = '' }) { return <div id={id} className={'marquee ' + cls}><span>{text} • {text} • {text} • {text} • </span></div> } const bullets = [
+      'From Portugal. Living in Manchester',
+      'Building pixel-perfect websites and apps',
+      'Team player, success is everyone\'s effort!',
+      'Driven to learn and adapt to new challenges and technologies.',
+      'Basketball is my serious hobby',
+      'In my free time, I help solve loneliness epidemic with SIDEQUESTS'
+    ]; function Section({ title, children }) { return <div className="cvbox"><h3 className="orange text-3xl mb-4">{title}</h3><div className="border-t border-neutral-700 pt-2">{children}</div></div> } function R({ d, children }) { return <div className="row"><div className="pill date">{d}</div><div className="pill text-[21px] leading-tight">{children}</div></div> } function App() {
+      const [menuOpen, setMenuOpen] = React.useState(false);
+      const [isDark, setIsDark] = React.useState(false);
+      const [scrollProgress, setScrollProgress] = React.useState(0);
+
+      React.useEffect(() => {
+        const handleScroll = () => {
+          const progress = Math.min(1, window.scrollY / (document.documentElement.scrollHeight - window.innerHeight));
+          setScrollProgress(progress);
+        };
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        return () => window.removeEventListener('scroll', handleScroll);
+      }, []);
+
+      React.useEffect(() => {
+        if (isDark) document.body.classList.add('dark');
+        else document.body.classList.remove('dark');
+      }, [isDark]);
+
+      const nav = (id) => {
+        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+        setMenuOpen(false);
+      };
+
+      const menuItems = [
+        { id: 'intro', label: 'INTRO' },
+        { id: 'hits', label: 'MY GREATEST HITS' },
+        { id: 'bullets', label: 'ME IN BULLET POINTS' },
+        { id: 'magic', label: 'MAGIC TRICKS I CAN DO' },
+        { id: 'journey', label: 'MY WILD JOURNEY' },
+        { id: 'talk', label: "LET'S TALK" },
+      ];
+
+      React.useEffect(() => {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+            }
+          });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        return () => observer.disconnect();
+      }, []);
+
+      const p = scrollProgress;
+      const menuBg = `rgb(${Math.round(250 + (65 - 250) * p)}, ${Math.round(250 + (105 - 250) * p)}, ${Math.round(250 + (225 - 250) * p)})`;
+      const menuColor = `rgb(${Math.round(36 + (255 - 36) * p)}, ${Math.round(36 + (255 - 36) * p)}, ${Math.round(36 + (255 - 36) * p)})`;
+
+      return <><button className="menu" onClick={() => setMenuOpen(true)} style={{ background: menuBg, color: menuColor }}>MENU</button>
+        <div className={`fixed inset-0 z-[100] transition-all duration-500 ease-out ${menuOpen ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'}`}>
+          <div className={`absolute inset-0 bg-black/90 transition-opacity duration-500 ${menuOpen ? 'opacity-100' : 'opacity-0'}`} onClick={() => setMenuOpen(false)} />
+          <div className={`relative z-10 h-full w-full overflow-y-auto px-4 py-5 sm:px-6 sm:py-6 md:px-10 md:py-10`}>
+            <div className="mx-auto flex min-h-full w-full max-w-[1200px] flex-col items-end justify-center gap-3 sm:gap-4 md:gap-5">
+              <button onClick={() => setMenuOpen(false)} className={`bg-[#4169E1] text-white px-7 py-3 sm:px-8 sm:py-4 rounded-full text-[clamp(1.25rem,3vw,2.5rem)] font-bold border border-[#4169E1] shadow-lg transition-all duration-300 ${menuOpen ? 'translate-y-0 scale-100 opacity-100' : '-translate-y-4 scale-95 opacity-0'}`}>CLOSE</button>
+              {menuItems.map((item, i) => (
+                <button
+                  key={item.id}
+                  onClick={() => nav(item.id)}
+                  className={`w-fit max-w-[92vw] sm:max-w-[86vw] md:max-w-[62vw] border border-[#4169E1] text-white px-7 py-3 sm:px-10 sm:py-4 rounded-full text-[clamp(1rem,2.2vw,2.2rem)] transition-all duration-300 ease-out hover:bg-[#4169E1]/15 hover:translate-x-[-4px] ${menuOpen ? 'translate-y-0 scale-100 opacity-100' : 'translate-y-4 scale-95 opacity-0'}`}
+                  style={{ transitionDelay: `${i * 60}ms` }}
+                >
+                  {item.label}
+                </button>
+              ))}
+              <button
+                onClick={() => setIsDark(!isDark)}
+                className={`w-fit max-w-[92vw] sm:max-w-[86vw] md:max-w-[42vw] border border-[#4169E1] text-white px-7 py-3 sm:px-10 sm:py-4 rounded-full text-[clamp(1rem,2.2vw,2.2rem)] uppercase transition-all duration-300 ease-out hover:bg-[#4169E1]/15 ${menuOpen ? 'translate-y-0 scale-100 opacity-100' : 'translate-y-4 scale-95 opacity-0'}`}
+                style={{ transitionDelay: `${menuItems.length * 60}ms` }}
+              >
+                {isDark ? 'LIGHT ☀' : 'DARK 🌙'}
+              </button>
+            </div>
+          </div>
+        </div>
+        <main>
+          <section id="intro" className="hero text-center pt-16 pb-32 relative reveal"><h1 className="orange text-[104px] leading-[.9] thin">Darcio</h1><img src={portrait} className="mx-auto w-[310px] h-[350px] object-cover rounded-[32px] mt-6" /><h2 className="orange text-[104px] leading-[1.1] thin">Massala</h2><p className="mx-auto mt-8 max-w-[760px] text-lg uppercase leading-tight">FULL STACK ENGINEER —<br />BUILDING DIGITAL SOLUTIONS THAT <span className="orange">ADVANCE</span> HUMAN FREEDOM.</p><div className="scroll"><div className="bolt">↯</div>SCROLL<br />DOWN</div></section><Marquee id="hits" cls="tilt1" text="MY GREATEST HITS (SO FAR)" /><section className="gallery py-24 flex justify-center reveal"><Gallery /></section><div className="h-36"></div><Marquee id="bullets" cls="tilt2" text="ME IN BULLET POINTS" /><section className="max-w-[1215px] mx-auto pt-20 pb-48 px-8">{bullets.map((b, i) => <div className="border-b border-neutral-300 py-10 md:py-20 text-[24px] md:text-[42px] leading-tight max-w-[760px] reveal" key={b}>
+            {i == 0 ? <>From Portugal.<br />Living in Manchester</> :
+              i == 1 ? <>Building pixel-perfect<br />websites and apps</> :
+                i == 2 ? <>Team player, success<br />is everyone&apos;s effort<span className="orange">!!</span></> :
+                  i == 3 ? <>Driven to <span className="squiggle">learn</span> and <span className="squiggle">adapt</span> to new<br />challenges and technologies.</> :
+                    i == 4 ? <>Basketball is my<br /><span className="orange">serious hobby</span></> :
+                      <>In my free time, I help solve<br />loneliness epidemic with<br /><a href="https://www.instagram.com/sidequests.hq/" target="_blank" className="underline hover:text-[#4169E1]">SIDEQUESTS</a></>}
+          </div>)}</section><Marquee id="magic" cls="tilt1" text="MAGIC TRICKS I CAN DO" /><section className="max-w-[1215px] mx-auto px-8 py-40"><FallingBricks /></section><Marquee id="journey" cls="tilt3" text="MY WILD JOURNEY" /><section className="max-w-[1215px] mx-auto px-8 py-36 text-lg reveal"><Section title="WORK EXPERIENCE"><R d="Aug ’24 – Present">Blinx Solutions – Full-stack Developer<p className="text-sm mt-8">Tech stack: TypeScript, React JS, Node.js, GraphQl, HTML, CSS, Jest/Vitest, AWS Cognito & Git<br /><br />Developed Patient and Care Optimiser (PACO), a SAAS platform addressing NHS operational capacity constraints, serving 400+ GP practices with 2M active users.<br /><br />Architected reusable React component & styling libraries using global styles, composition patterns and custom hooks, reducing development time by 30% and improving code maintainability across 30-person development team.<br /><br />Integrated GraphQL APIs to enable real-time appointment booking with optimistic updates, reducing booking completion time by 25% and improving user experience.<br /><br />Proactively spearheaded full-stack development of client education platform from architectural design through deployment, resulting in 40% increase in client revenue and 60% improvement in feature adoption rates.<br /><br />Established comprehensive testing strategy using Jest and Vitest, achieving 95% code coverage and reducing production bugs by 70%.<br /><br />Mentored junior developers through structured code reviews and collaborative programming, defining team best practices that accelerated their career advancement within 9 months.</p></R><R d="June ’22 – Feb ’24">Accenture<p className="text-sm mt-8">Client: Home Office – Front End Role<br />Tech stack: TypeScript, React JS, Redux, Node JS, Express, Bitbucket & Git<br /><br />Designed and developed a React-based website using Typescript, streamlining visa applications within the Gov.UK context, leading to solid improvements in performance and user engagement.<br /><br />Used Redux for state management, leading to a 40% decrease in code complexity and enhancing team productivity by 10%.<br /><br />Integrated Node.js & Express with MongoDB for personalized user dashboards, showcasing backend proficiency in data retrieval & presentation.</p><p className="text-sm mt-8">Client: DWP – DevOps<br />Tech stack: AWS (CP Certified): EC2, Lambda, CloudFormation, CDK; Powershell/Linux & Git<br /><br />Launched a cutting-edge Robotic Processing Automation (RPA) SaaS product leveraging AWS services, including EC2 instances within Virtual Private Clouds (VPCs), showcasing proficiency in cloud architecture.<br /><br />Utilised AWS CloudFormation for streamlining provisioning of EC2 instances, demonstrating expertise in infrastructure as code (IaC) and automation best practices.<br /><br />Implemented PowerShell and Bash scripting to efficiently deploy UI Path, Google Chrome, within EC2 instances, underscoring adeptness in scripting languages for seamless integration of software solutions.<br /><br />Optimized cost-efficiency by integrating Spot Instances for automatic instance management, reducing EC2 running costs while ensuring high availability and scalability of the infrastructure.</p></R><R d="Sep ’20 – Sep ’21">Office for National Statistics<p className="text-sm mt-8">Economist (Year in Industry) – Labour Market Team<br />Tech stack: Python, Pandas & Numpy, R<br /><br />Analysed furlough data, shaping post-Covid decisions for the Cabinet Office.<br /><br />Recognised with a £200 bonus for impactful data analysis, earning praise from colleagues for precision and depth.</p></R></Section><Section title="EDUCATION"><R d="June – Sep ’22">Accenture UK<p className="text-sm mt-4">School of Tech - Bootcamp<br />Classification: Distinction</p></R><R d="Sep ’17 – June ’22">University of Leeds, UK<p className="text-sm mt-4">BSc Economics with an Industrial Placement (Office for National Statistics)<br />Classification: Upper Second class</p></R><R d="2015 – 2017">Xaverian College<p className="text-sm mt-4">A-LEVELS: Economics (B), Portuguese (B), Spanish (C) and Business Studies (C).</p></R></Section></section><Marquee id="talk" text="LET'S EXCHANGE IDEAS · LET'S TALK" /><section className="flex flex-col items-center justify-center py-20"><div className="footerTag mb-3"><a href="https://www.linkedin.com/in/darciomassala/" target="_blank" rel="noopener noreferrer" className="blackpill">LINKEDIN</a></div><div className="footerTag mb-3 -rotate-2"><a href="https://www.desejos-studio.xyz/" target="_blank" rel="noopener noreferrer" className="blackpill">DESEJOS STUDIOS</a></div><div className="footerTag mb-3 rotate-1"><a href="https://collection.cloudinary.com/dhjzkkham/16879875235418f87abb7f6bfcd64be6" target="_blank" rel="noopener noreferrer" className="blackpill">DOWNLOAD CV</a></div><div className="footerTag !rotate-0"><a href="mailto:darciomassala@gmail.com" className="blackpill">DARCIOMASSALA@GMAIL.COM</a></div></section><footer className="max-w-[1215px] mx-auto border-t border-neutral-700 flex justify-between py-6 text-[10px] px-8"><span>DESIGNED & DEVELOPED BY THAT FELLOW OVER THERE ⟶</span><span>DARCIO MASSALA © 2026</span></footer></main></>
+    } ReactDOM.createRoot(document.getElementById('root')).render(<App />);</script>
+</body>
+
+</html>
