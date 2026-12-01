@@ -372,6 +372,12 @@
           title: 'Desejos Studio Landing page',
           img: 'assets/image-5.png',
           link: 'https://www.desejos-studio.xyz/'
+        },
+        {
+          title: 'Do It Now',
+          img: 'assets/do-it-now-preview.png',
+          link: 'https://www.doit-now.app/',
+          fit: 'contain'
         }
       ];
 
@@ -439,6 +445,7 @@
                     src={hit.img}
                     draggable="false"
                     className="w-full h-full object-cover object-center pointer-events-none"
+                    style={hit.fit === 'contain' ? { objectFit: 'contain' } : undefined}
                   />
                   <div className="absolute bottom-4 left-4 bg-black text-white px-3 py-1 md:px-4 md:py-2 font-bold text-sm md:text-xl rounded-lg border border-[#4169E1]">
                     {hit.title}
