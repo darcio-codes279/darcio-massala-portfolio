@@ -375,9 +375,10 @@
         },
         {
           title: 'Do It Now',
-          img: 'assets/do-it-now-preview.png',
+          img: 'assets/do-it-now-splash.png',
           link: 'https://www.doit-now.app/',
-          fit: 'contain'
+          fit: 'contain',
+          backgroundColor: '#090909'
         }
       ];
 
@@ -440,7 +441,7 @@
             {displayHits.map((hit, i) => (
               <div key={i} className="shrink-0 group relative">
                 <div className="absolute inset-0 bg-[#4169E1] translate-x-2 translate-y-2 rounded-2xl -z-10 group-hover:translate-x-3 group-hover:translate-y-3 transition-transform"></div>
-                <a href={hit.link} target="_blank" rel="noopener noreferrer" className="block h-[250px] md:h-[400px] w-[350px] md:w-[600px] bg-white rounded-2xl border-2 border-black overflow-hidden relative">
+                <a href={hit.link} target="_blank" rel="noopener noreferrer" className="block h-[250px] md:h-[400px] w-[350px] md:w-[600px] bg-white rounded-2xl border-2 border-black overflow-hidden relative" style={hit.backgroundColor ? { backgroundColor: hit.backgroundColor } : undefined}>
                   <img
                     src={hit.img}
                     draggable="false"
